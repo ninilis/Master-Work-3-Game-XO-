@@ -1,0 +1,138 @@
+* {
+    box-sizing: border-box;
+}
+.panel {
+    text-align: center;
+}
+
+#board {
+    position: relative;
+    height: 450px;
+    width: 450px;
+    margin: 50px auto 30px auto;
+    overflow: hidden;
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-rows: 1fr;
+    grid-gap: 10px;
+}
+
+.field {
+    background-color: #78bec5;
+    border-radius: 14px;
+    cursor: pointer;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 5em;
+    font-family: 'Arial', sans-serif;
+}
+
+.free:hover {
+    background-color: #3d4250;
+}
+
+#modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1; /* Добавила, чтобы плашка "Победил... и играть еще" не налезали на кнопку "С начала" */
+}
+
+#modal__window {
+    position: relative;
+    top: 30%;
+    width: 40%; /* Поменяла */
+    margin: 0 auto;
+    padding: 5px 20px 20px;
+    background-color: #f8f6f6;
+    text-align: center;
+    /* Добавила */
+    border-radius: 10px;
+    font-family: 'Arial', sans-serif;
+    color: #25383a;
+}
+
+button {
+    min-width: 100px;
+    border: 1px solid lightgray;
+    padding: 15px;
+    background-color: #fff;
+    font-size: 20pt;
+    border-radius: 15px;
+    opacity: 0.7;
+}
+
+button:hover { /* Поменяла */
+    background: #d41313;
+    color: white;
+}
+
+button:active {
+    box-shadow: inset 2px 1px 0;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Основной контейнер для фейерверков */
+#fireworks-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none; /* чтобы не мешать кликам */
+    width: 200px;
+    height: 200px;
+    overflow: visible;
+}
+
+/* Элементы фейерверка */
+.firework {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background-color: red;
+    border-radius: 50%;
+    opacity: 0;
+    animation: explode 1s forwards;
+}
+
+/* Анимация взрыва */
+@keyframes explode {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--dx), var(--dy)) scale(2);
+    }
+}
+
+/* Стили для блока с информацией о ходе */
+#player-turn {
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    padding: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #25383a;
+    background: #ffe9c2;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    width: 20rem;
+    display: block;
+    margin:20px auto 0;
+}
+
+/* Эффект при смене игрока */
+#player-turn.changing {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #ffe9c2 0%, #c2faff 100%);
+}
